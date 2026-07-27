@@ -1,0 +1,1025 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="SUMITECH INDUSTRY JSC — Công ty cổ phần công nghiệp chuyên lắp đặt hệ thống cơ điện, thang máy và PCCC tại Hà Nội.">
+  <title>SUMITECH | Công ty Cổ phần Công nghiệp Sumitech</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #0e1518;
+      --ink-soft: #1a2429;
+      --steel: #2a3a42;
+      --mist: #e6ebe8;
+      --paper: #f3f6f4;
+      --teal: #0d7a6f;
+      --teal-bright: #14a396;
+      --copper: #c45c26;
+      --text: #1c2a30;
+      --muted: #5a6b72;
+      --line: rgba(14, 21, 24, 0.1);
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      color: var(--text);
+      line-height: 1.65;
+      background: var(--paper);
+      overflow-x: hidden;
+    }
+
+    img { max-width: 100%; display: block; }
+
+    a { color: inherit; }
+
+    .wrap {
+      width: min(1120px, calc(100% - 2.5rem));
+      margin-inline: auto;
+    }
+
+    /* Header */
+    .site-header {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 50;
+      padding: 1rem 0;
+      transition: background 0.35s var(--ease), padding 0.35s var(--ease), box-shadow 0.35s var(--ease);
+    }
+
+    .site-header.is-solid {
+      background: rgba(14, 21, 24, 0.92);
+      backdrop-filter: blur(14px);
+      padding: 0.7rem 0;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.25);
+    }
+
+    .header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      text-decoration: none;
+      color: #fff;
+    }
+
+    .brand-mark {
+      width: 2.6rem;
+      height: 2.6rem;
+      border-radius: 0.55rem;
+      background: linear-gradient(145deg, var(--teal-bright), var(--teal));
+      color: #fff;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      display: grid;
+      place-items: center;
+    }
+
+    .brand-copy strong {
+      display: block;
+      font-family: 'Syne', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      line-height: 1.1;
+    }
+
+    .brand-copy span {
+      display: block;
+      font-size: 0.72rem;
+      opacity: 0.7;
+      margin-top: 0.1rem;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 1.75rem;
+      list-style: none;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.82);
+      font-size: 0.92rem;
+      font-weight: 500;
+      transition: color 0.25s ease;
+    }
+
+    .nav a:hover { color: #fff; }
+
+    .nav-cta {
+      background: var(--copper);
+      color: #fff !important;
+      padding: 0.55rem 1rem;
+      border-radius: 999px;
+      font-weight: 600 !important;
+    }
+
+    .nav-cta:hover { filter: brightness(1.08); }
+
+    .menu-btn {
+      display: none;
+      width: 2.5rem;
+      height: 2.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 0.5rem;
+      background: transparent;
+      cursor: pointer;
+      padding: 0.55rem;
+    }
+
+    .menu-btn span {
+      display: block;
+      height: 2px;
+      background: #fff;
+      margin: 0.3rem 0;
+      transition: transform 0.3s var(--ease), opacity 0.3s ease;
+    }
+
+    /* Hero — full-bleed */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: grid;
+      align-items: end;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .hero-media {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transform: scale(1.08);
+      animation: heroZoom 18s var(--ease) infinite alternate;
+    }
+
+    .hero-media::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(14, 21, 24, 0.35) 0%, rgba(14, 21, 24, 0.55) 40%, rgba(14, 21, 24, 0.88) 100%),
+        linear-gradient(90deg, rgba(14, 21, 24, 0.55) 0%, transparent 55%);
+    }
+
+    .hero-grain {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      opacity: 0.18;
+      pointer-events: none;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      padding: 8rem 0 5.5rem;
+      max-width: 40rem;
+    }
+
+    .hero-brand {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(2.6rem, 7vw, 4.6rem);
+      line-height: 0.95;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.25rem;
+      opacity: 0;
+      transform: translateY(28px);
+      animation: riseIn 0.9s var(--ease) 0.15s forwards;
+    }
+
+    .hero-brand em {
+      font-style: normal;
+      color: var(--teal-bright);
+    }
+
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.35rem, 2.8vw, 1.85rem);
+      line-height: 1.25;
+      margin-bottom: 0.9rem;
+      max-width: 28ch;
+      opacity: 0;
+      transform: translateY(28px);
+      animation: riseIn 0.9s var(--ease) 0.35s forwards;
+    }
+
+    .hero-lead {
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.78);
+      max-width: 38ch;
+      margin-bottom: 2rem;
+      opacity: 0;
+      transform: translateY(28px);
+      animation: riseIn 0.9s var(--ease) 0.5s forwards;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      opacity: 0;
+      transform: translateY(28px);
+      animation: riseIn 0.9s var(--ease) 0.65s forwards;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.9rem 1.35rem;
+      border-radius: 999px;
+      transition: transform 0.25s var(--ease), background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+
+    .btn-primary {
+      background: var(--copper);
+      color: #fff;
+    }
+
+    .btn-primary:hover { filter: brightness(1.08); }
+
+    .btn-ghost {
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-ghost:hover {
+      border-color: #fff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Sections */
+    section { padding: 5.5rem 0; }
+
+    .section-head {
+      max-width: 36rem;
+      margin-bottom: 3rem;
+    }
+
+    .section-head .eyebrow {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--teal);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-head h2 {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: clamp(1.7rem, 3.5vw, 2.4rem);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: 0.85rem;
+    }
+
+    .section-head p {
+      color: var(--muted);
+      font-size: 1.05rem;
+    }
+
+    /* About */
+    .about {
+      background:
+        radial-gradient(ellipse at 0% 0%, rgba(13, 122, 111, 0.08), transparent 45%),
+        var(--paper);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+
+    .about-copy p {
+      color: var(--muted);
+      margin-bottom: 1rem;
+      font-size: 1.05rem;
+    }
+
+    .about-facts {
+      display: grid;
+      gap: 0;
+      border-top: 1px solid var(--line);
+      margin-top: 2rem;
+    }
+
+    .about-facts dt {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal);
+      padding-top: 1.15rem;
+    }
+
+    .about-facts dd {
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.35rem;
+      color: var(--ink);
+      padding-bottom: 1.15rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .about-visual {
+      position: relative;
+      min-height: 28rem;
+      border-radius: 1.25rem;
+      overflow: hidden;
+      isolation: isolate;
+    }
+
+    .about-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      inset: 0;
+    }
+
+    .about-visual::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(14, 21, 24, 0.75));
+    }
+
+    .about-caption {
+      position: absolute;
+      left: 1.5rem;
+      right: 1.5rem;
+      bottom: 1.5rem;
+      z-index: 1;
+      color: #fff;
+      font-family: 'Syne', sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+      line-height: 1.25;
+    }
+
+    /* Services */
+    .services { background: var(--ink); color: #fff; }
+
+    .services .section-head h2 { color: #fff; }
+    .services .section-head p { color: rgba(255, 255, 255, 0.65); }
+    .services .section-head .eyebrow { color: var(--teal-bright); }
+
+    .service-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      list-style: none;
+    }
+
+    .service-item {
+      padding: 1.75rem 1.5rem;
+      border-top: 2px solid var(--teal-bright);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.05), transparent);
+      transition: background 0.35s ease, transform 0.35s var(--ease);
+    }
+
+    .service-item:hover {
+      background: rgba(255, 255, 255, 0.07);
+      transform: translateY(-4px);
+    }
+
+    .service-item h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .service-item p {
+      color: rgba(255, 255, 255, 0.68);
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .service-item ul {
+      list-style: none;
+      display: grid;
+      gap: 0.4rem;
+    }
+
+    .service-item li {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.78);
+      padding-left: 1rem;
+      position: relative;
+    }
+
+    .service-item li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0.55rem;
+      width: 0.4rem;
+      height: 0.4rem;
+      border-radius: 50%;
+      background: var(--copper);
+    }
+
+    /* Legal */
+    .legal {
+      background:
+        linear-gradient(135deg, rgba(13, 122, 111, 0.06), transparent 40%),
+        var(--mist);
+    }
+
+    .legal-table {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .legal-row {
+      display: grid;
+      gap: 0.35rem;
+      padding: 1.35rem 1.25rem 1.35rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .legal-row:nth-child(odd) { padding-right: 2rem; }
+    .legal-row:nth-child(even) { padding-left: 2rem; border-left: 1px solid var(--line); }
+
+    .legal-row span {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--teal);
+    }
+
+    .legal-row strong {
+      font-weight: 600;
+      color: var(--ink);
+      font-size: 1rem;
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 3rem;
+      align-items: start;
+    }
+
+    .contact-details {
+      display: grid;
+      gap: 1.5rem;
+    }
+
+    .contact-block h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.05rem;
+      margin-bottom: 0.35rem;
+      color: var(--ink);
+    }
+
+    .contact-block p,
+    .contact-block a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 1rem;
+    }
+
+    .contact-block a:hover { color: var(--teal); }
+
+    .contact-form {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 1.25rem;
+      padding: 1.75rem;
+      box-shadow: 0 18px 50px rgba(14, 21, 24, 0.06);
+    }
+
+    .contact-form h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .field { margin-bottom: 1rem; }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      color: var(--ink);
+    }
+
+    .field input,
+    .field textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 0.7rem;
+      padding: 0.85rem 1rem;
+      font: inherit;
+      background: var(--paper);
+      color: var(--text);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      outline: none;
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(13, 122, 111, 0.15);
+      background: #fff;
+    }
+
+    .field textarea { min-height: 7.5rem; resize: vertical; }
+
+    .form-note {
+      margin-top: 0.85rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      display: none;
+    }
+
+    .form-note.is-visible { display: block; color: var(--teal); }
+
+    /* Footer */
+    .site-footer {
+      background: var(--ink);
+      color: rgba(255, 255, 255, 0.65);
+      padding: 3rem 0 1.75rem;
+    }
+
+    .footer-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 2rem;
+      flex-wrap: wrap;
+      padding-bottom: 2rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 1.5rem;
+    }
+
+    .footer-brand strong {
+      display: block;
+      font-family: 'Syne', sans-serif;
+      color: #fff;
+      font-size: 1.2rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .footer-brand p {
+      max-width: 28rem;
+      font-size: 0.92rem;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.25rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.9rem;
+    }
+
+    .footer-links a:hover { color: #fff; }
+
+    .footer-bottom {
+      font-size: 0.82rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    /* Reveal on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s var(--ease), transform 0.7s var(--ease);
+    }
+
+    .reveal.is-in {
+      opacity: 1;
+      transform: none;
+    }
+
+    @keyframes riseIn {
+      to { opacity: 1; transform: none; }
+    }
+
+    @keyframes heroZoom {
+      to { transform: scale(1); }
+    }
+
+    /* Mobile */
+    @media (max-width: 900px) {
+      .menu-btn { display: block; }
+
+      .nav {
+        position: fixed;
+        top: 4.5rem;
+        left: 1.25rem;
+        right: 1.25rem;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        background: var(--ink-soft);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        border-radius: 1rem;
+        padding: 0.5rem;
+        transform: translateY(-12px);
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.3s ease, transform 0.3s var(--ease);
+      }
+
+      .nav.is-open {
+        opacity: 1;
+        transform: none;
+        pointer-events: auto;
+      }
+
+      .nav a {
+        padding: 0.9rem 1rem;
+        border-radius: 0.65rem;
+      }
+
+      .nav-cta { text-align: center; }
+
+      .about-grid,
+      .service-list,
+      .legal-table,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .legal-row:nth-child(odd),
+      .legal-row:nth-child(even) {
+        padding-left: 0;
+        padding-right: 0;
+        border-left: none;
+      }
+
+      .about-visual { min-height: 20rem; }
+    }
+
+    @media (max-width: 600px) {
+      .wrap { width: min(1120px, calc(100% - 1.5rem)); }
+      section { padding: 4rem 0; }
+      .hero-content { padding: 7rem 0 4rem; }
+      .brand-copy span { display: none; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .hero-media img,
+      .hero-brand,
+      .hero h1,
+      .hero-lead,
+      .hero-actions,
+      .reveal {
+        animation: none !important;
+        transition: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" id="header">
+    <div class="wrap header-row">
+      <a class="brand" href="#top" aria-label="SUMITECH trang chủ">
+        <span class="brand-mark">SMI</span>
+        <span class="brand-copy">
+          <strong>SUMITECH</strong>
+          <span>Industry Joint Stock Company</span>
+        </span>
+      </a>
+      <button class="menu-btn" id="menuBtn" aria-label="Mở menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav>
+        <ul class="nav" id="nav">
+          <li><a href="#about">Giới thiệu</a></li>
+          <li><a href="#services">Dịch vụ</a></li>
+          <li><a href="#legal">Pháp lý</a></li>
+          <li><a class="nav-cta" href="#contact">Liên hệ</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-label="Trang chủ">
+      <div class="hero-media">
+        <img
+          src="https://images.unsplash.com/photo-1581094794329-cdc91dd7f733?auto=format&fit=crop&w=2000&q=80"
+          alt="Công trình công nghiệp và hệ thống cơ điện"
+          width="2000"
+          height="1333"
+        >
+      </div>
+      <div class="hero-grain" aria-hidden="true"></div>
+      <div class="wrap hero-content">
+        <p class="hero-brand">SUMI<em>TECH</em></p>
+        <h1>Lắp đặt hệ thống công nghiệp &amp; cơ điện công trình</h1>
+        <p class="hero-lead">Đối tác kỹ thuật tin cậy tại Hà Nội — từ cơ điện, thang máy đến hệ thống phòng cháy chữa cháy.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#contact">Liên hệ hợp tác</a>
+          <a class="btn btn-ghost" href="#services">Xem dịch vụ</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Về chúng tôi</span>
+          <h2>CÔNG TY CỔ PHẦN CÔNG NGHIỆP SUMITECH</h2>
+          <p>SUMITECH INDUSTRY JOINT STOCK COMPANY (SMI . JSC) — doanh nghiệp đang hoạt động, chuyên thi công lắp đặt hệ thống kỹ thuật công trình.</p>
+        </div>
+        <div class="about-grid">
+          <div class="about-copy reveal">
+            <p>Thành lập từ năm 2008, Sumitech tập trung cung cấp giải pháp lắp đặt thiết bị công nghiệp và hệ thống cơ điện cho các dự án xây dựng dân dụng và công nghiệp tại Việt Nam.</p>
+            <p>Trụ sở đặt tại tòa nhà UDIC Riverside 1, Hà Nội, với đội ngũ kỹ thuật giàu kinh nghiệm và quy trình thi công tuân thủ tiêu chuẩn an toàn.</p>
+            <dl class="about-facts">
+              <dt>Năm đăng ký</dt>
+              <dd>2008</dd>
+              <dt>Vốn điều lệ</dt>
+              <dd>68 tỷ VND</dd>
+              <dt>Mã số doanh nghiệp</dt>
+              <dd>0103139638</dd>
+            </dl>
+          </div>
+          <div class="about-visual reveal">
+            <img
+              src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=80"
+              alt="Không gian công trình kỹ thuật hiện đại"
+              width="1200"
+              height="900"
+            >
+            <p class="about-caption">Thi công hệ thống kỹ thuật cho công trình hiện đại</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="services" id="services">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Dịch vụ</span>
+          <h2>Lắp đặt hệ thống xây dựng chuyên sâu</h2>
+          <p>Ngành nghề chính: lắp đặt hệ thống xây dựng — từ cơ điện đến thiết bị công nghiệp và PCCC.</p>
+        </div>
+        <ul class="service-list">
+          <li class="service-item reveal">
+            <h3>Hệ thống cơ điện (M&amp;E)</h3>
+            <p>Thi công lắp đặt thiết bị phi điện và các hệ thống kỹ thuật MEP cho công trình.</p>
+            <ul>
+              <li>Hệ thống ống tưới, cấp thoát</li>
+              <li>Hệ thống sưởi và điều hòa không khí</li>
+              <li>Thiết bị cơ khí công trình</li>
+            </ul>
+          </li>
+          <li class="service-item reveal">
+            <h3>Thiết bị công nghiệp</h3>
+            <p>Lắp đặt máy móc và thiết bị chuyên dụng cho công trình xây dựng và dân dụng.</p>
+            <ul>
+              <li>Thang máy, thang cuốn</li>
+              <li>Cửa tự động</li>
+              <li>Hệ thống chiếu sáng, hút bụi, âm thanh</li>
+            </ul>
+          </li>
+          <li class="service-item reveal">
+            <h3>Phòng cháy chữa cháy</h3>
+            <p>Xây dựng và lắp đặt hệ thống phòng cháy, chữa cháy theo quy chuẩn hiện hành.</p>
+            <ul>
+              <li>Hệ thống báo cháy, chữa cháy</li>
+              <li>Thi công PCCC công trình</li>
+              <li>Nghiệm thu kỹ thuật an toàn</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="legal" id="legal">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Thông tin pháp lý</span>
+          <h2>Đăng ký doanh nghiệp minh bạch</h2>
+          <p>Thông tin theo Giấy chứng nhận đăng ký doanh nghiệp do Sở Kế hoạch và Đầu tư thành phố Hà Nội cấp.</p>
+        </div>
+        <div class="legal-table reveal">
+          <div class="legal-row">
+            <span>Tên tiếng Việt</span>
+            <strong>CÔNG TY CỔ PHẦN CÔNG NGHIỆP SUMITECH</strong>
+          </div>
+          <div class="legal-row">
+            <span>Tên tiếng nước ngoài</span>
+            <strong>SUMITECH INDUSTRY JOINT STOCK COMPANY</strong>
+          </div>
+          <div class="legal-row">
+            <span>Tên viết tắt</span>
+            <strong>SMI . JSC</strong>
+          </div>
+          <div class="legal-row">
+            <span>Mã số doanh nghiệp</span>
+            <strong>0103139638</strong>
+          </div>
+          <div class="legal-row">
+            <span>Ngày đăng ký lần đầu</span>
+            <strong>25/12/2008</strong>
+          </div>
+          <div class="legal-row">
+            <span>Đăng ký thay đổi lần thứ 14</span>
+            <strong>25/07/2023</strong>
+          </div>
+          <div class="legal-row">
+            <span>Vốn điều lệ</span>
+            <strong>68.000.000.000 VND</strong>
+          </div>
+          <div class="legal-row">
+            <span>Người đại diện pháp luật</span>
+            <strong>Nguyễn Thành Bình — Giám đốc</strong>
+          </div>
+          <div class="legal-row">
+            <span>Tình trạng</span>
+            <strong>Đang hoạt động</strong>
+          </div>
+          <div class="legal-row">
+            <span>Loại hình</span>
+            <strong>Công ty cổ phần ngoài nhà nước</strong>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="wrap">
+        <div class="section-head reveal">
+          <span class="eyebrow">Liên hệ</span>
+          <h2>Kết nối với Sumitech</h2>
+          <p>Liên hệ để trao đổi về dự án lắp đặt hệ thống kỹ thuật và hợp tác thi công.</p>
+        </div>
+        <div class="contact-grid">
+          <div class="contact-details reveal">
+            <div class="contact-block">
+              <h3>Trụ sở chính</h3>
+              <p>Tầng 4, tòa nhà UDIC Riverside 1, số 122 phố Vĩnh Tuy, Phường Vĩnh Tuy, Quận Hai Bà Trưng, Thành phố Hà Nội, Việt Nam</p>
+            </div>
+            <div class="contact-block">
+              <h3>Điện thoại</h3>
+              <p><a href="tel:+84568002387">+84 568 002 387</a></p>
+            </div>
+            <div class="contact-block">
+              <h3>Email</h3>
+              <p><a href="mailto:swansjoyce6152972@gmail.com">swansjoyce6152972@gmail.com</a></p>
+            </div>
+            <div class="contact-block">
+              <h3>Mã số thuế</h3>
+              <p>0103139638</p>
+            </div>
+          </div>
+          <form class="contact-form reveal" id="contactForm">
+            <h3>Gửi yêu cầu tư vấn</h3>
+            <div class="field">
+              <label for="name">Họ và tên</label>
+              <input id="name" name="name" type="text" autocomplete="name" required placeholder="Nhập họ và tên">
+            </div>
+            <div class="field">
+              <label for="phone">Số điện thoại</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="Nhập số điện thoại">
+            </div>
+            <div class="field">
+              <label for="email">Email</label>
+              <input id="email" name="email" type="email" autocomplete="email" placeholder="Nhập email">
+            </div>
+            <div class="field">
+              <label for="message">Nội dung</label>
+              <textarea id="message" name="message" required placeholder="Mô tả nhu cầu dự án của bạn..."></textarea>
+            </div>
+            <button class="btn btn-primary" type="submit" style="width:100%">Gửi liên hệ</button>
+            <p class="form-note" id="formNote" role="status">Cảm ơn bạn. Yêu cầu đã được ghi nhận.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <strong>SUMITECH · SMI . JSC</strong>
+          <p>CÔNG TY CỔ PHẦN CÔNG NGHIỆP SUMITECH — Lắp đặt hệ thống cơ điện, thiết bị công nghiệp và PCCC.</p>
+        </div>
+        <ul class="footer-links">
+          <li><a href="#about">Giới thiệu</a></li>
+          <li><a href="#services">Dịch vụ</a></li>
+          <li><a href="#legal">Pháp lý</a></li>
+          <li><a href="#contact">Liên hệ</a></li>
+        </ul>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 SUMITECH INDUSTRY JOINT STOCK COMPANY. MST: 0103139638.</span>
+        <span><a href="mailto:swansjoyce6152972@gmail.com">swansjoyce6152972@gmail.com</a> · <a href="tel:+84568002387">+84 568 002 387</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const header = document.getElementById('header');
+    const menuBtn = document.getElementById('menuBtn');
+    const nav = document.getElementById('nav');
+
+    const onScroll = () => {
+      header.classList.toggle('is-solid', window.scrollY > 40);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    menuBtn.addEventListener('click', () => {
+      const open = nav.classList.toggle('is-open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+
+    nav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        nav.classList.remove('is-open');
+        menuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    const reveals = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-in');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      reveals.forEach((el) => io.observe(el));
+    } else {
+      reveals.forEach((el) => el.classList.add('is-in'));
+    }
+
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const note = document.getElementById('formNote');
+      note.classList.add('is-visible');
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>
